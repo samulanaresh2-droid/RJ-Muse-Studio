@@ -65,6 +65,7 @@ def generate_voice():
 
         text = data.get("text", "").strip()
         language = data.get("language", "english")
+gender = data.get("gender", "male")
 
         speed = float(data.get("speed", 1.0))
         speed = max(0.5, min(speed, 2.0))
@@ -72,7 +73,8 @@ def generate_voice():
         if not text:
             return jsonify({"error": "Enter some text"}), 400
 
-        voice = get_voice(language)
+        voice_key = f"{language}_{gender}"
+voice = get_voice(voice_key)
 
         config = SynthesisConfig(
             length_scale=1.0 / speed
