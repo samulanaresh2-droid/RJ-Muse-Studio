@@ -19,13 +19,22 @@ VOICE_MODELS = {
 loaded_voice = None
 loaded_language = None
 
+import gc
 def get_voice(language):
+    global loaded_voice, loaded_language
+
     model_name = VOICE_MODELS.get(language)
 
     if not model_name:
         raise ValueError("Unsupported language")
 
-    if language not in loaded_voices:
+    if loaded_language != language:
+
+        # Release previous voice model
+        loaded_voice = None
+        loaded_language = None
+        gc.collect()
+
         model_path = os.path.join(
             BASE_DIR, model_name + ".onnx"
         )
@@ -35,10 +44,11 @@ def get_voice(language):
                 "Voice model not found: " + model_path
             )
 
-        loaded_voices[language] = PiperVoice.load(model_path)
+        loaded_voice = PiperVoice.load(model_path)
+        loaded_language = language
 
-    return loaded_voices[language]
-
+    return loaded_voice
+]
 
 @app.route("/")
 def home():
