@@ -16,7 +16,8 @@ VOICE_MODELS = {
     "english": "en_US-lessac-medium"
 }
 
-loaded_voices = {}
+loaded_voice = None
+loaded_language = None
 
 def get_voice(language):
     model_name = VOICE_MODELS.get(language)
