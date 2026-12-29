@@ -14,7 +14,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 VOICE_MODELS = {
     "telugu_male": "te_IN-venkatesh-medium",
     "telugu_female": "te_IN-padmavathi-medium",
-    "english_male": "en_US-lessac-medium"
+    "english_male": "en_US-lessac-medium",
     "english_female": "en_US-amy-medium"
 }
 
