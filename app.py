@@ -48,7 +48,6 @@ def get_voice(language):
         loaded_language = language
 
     return loaded_voice
-]
 
 @app.route("/")
 def home():
