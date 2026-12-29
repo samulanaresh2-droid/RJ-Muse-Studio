@@ -12,9 +12,13 @@ CORS(app)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 VOICE_MODELS = {
-    "telugu": "te_IN-venkatesh-medium",
-    "english": "en_US-lessac-medium"
+    "telugu_male": "te_IN-venkatesh-medium",
+    "telugu_female": "te_IN-padmavathi-medium",
+    "english_male": "en_US-lessac-medium"
 }
+
+loaded_voice = None
+loaded_language = None
 
 loaded_voice = None
 loaded_language = None
